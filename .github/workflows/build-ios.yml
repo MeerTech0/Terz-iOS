@@ -29,7 +29,7 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Remove Expo Dev Tools & add missing deps
         run: |
@@ -52,7 +52,7 @@ jobs:
           rm -rf node_modules
 
       - name: Reinstall dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund && npm install query-string@^7.1.3 --legacy-peer-deps --no-save
 
       - name: Create .env
         run: |
