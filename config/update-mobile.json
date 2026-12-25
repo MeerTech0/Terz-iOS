@@ -1,0 +1,26 @@
+{
+  "ios": {
+    "latest_version": "1.0.0",
+    "min_supported_version": "1.0.0",
+    "force_update": false,
+    "release_url": "https://github.com/MeerTech0/Terz-iOS/releases/latest",
+    "changelog": {
+      "1.0.0": [
+        "First Terz for iOS release",
+        "Terz neon identity throughout",
+        "Created by Onyz Studio"
+      ]
+    }
+  },
+  "android": {
+    "latest_version": "1.0.0",
+    "min_supported_version": "1.0.0",
+    "force_update": false,
+    "release_url": "https://github.com/MeerTech0/Terz-iOS/releases/latest",
+    "changelog": {
+      "1.0.0": [
+        "First Terz for iOS release"
+      ]
+    }
+  }
+}
