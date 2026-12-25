@@ -18,6 +18,7 @@ jobs:
       EXPO_PUBLIC_API_BASE_URL: "https://www.jiosaavn.com/api.php"
       EXPO_PUBLIC_YT_API_DISCOVERY: "https://api.invidious.io/instances.json"
       EXPO_PUBLIC_YT_API_INSTANCES: "https://inv.nadeko.net,https://invidious.nerdvpn.de,https://yewtu.be,https://vid.puffyan.us,https://invidious.f5.si"
+      NPM_CONFIG_PRODUCTION: "false"
 
     steps:
       - name: Checkout code
@@ -29,7 +30,7 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps --no-audit --no-fund
+        run: npm install --include=dev --legacy-peer-deps --no-audit --no-fund
 
       - name: Remove Expo Dev Tools & add missing deps
         run: |
@@ -52,7 +53,17 @@ jobs:
           rm -rf node_modules
 
       - name: Reinstall dependencies
-        run: npm install --legacy-peer-deps --no-audit --no-fund && npm install query-string@^7.1.3 --legacy-peer-deps --no-save
+        run: |
+          npm install --include=dev --legacy-peer-deps --no-audit --no-fund
+          npm install query-string@^7.1.3 --legacy-peer-deps --no-save
+          # Metro/Expo resolves tsconfig paths (the "@/*" alias) only when the
+          # TypeScript package is installed. NODE_ENV=production would normally
+          # make npm skip devDependencies, which breaks the bundle. Make sure it
+          # is present no matter what.
+          if [ ! -d node_modules/typescript ]; then
+            npm install typescript@~5.8.3 --legacy-peer-deps --no-save --no-audit --no-fund
+          fi
+          ls -d node_modules/typescript
 
       - name: Create .env
         run: |
