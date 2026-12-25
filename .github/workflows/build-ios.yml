@@ -102,6 +102,7 @@ jobs:
           path = "ios/Pods/fmt/include/fmt/base.h"
           if not os.path.exists(path):
               print("fmt base.h not found - skipping"); sys.exit(0)
+          os.chmod(path, 0o644)  # CocoaPods installs pod sources read-only
           src = io.open(path, encoding="utf-8").read()
           # fmt 11.x sets FMT_USE_CONSTEVAL 1 through an unguarded #if/#elif chain,
           # so -DFMT_USE_CONSTEVAL=0 is overwritten. Force it to 0 in the header.
@@ -110,6 +111,7 @@ jobs:
           if n == 0:
               print("WARNING: no 'define FMT_USE_CONSTEVAL 1' found in %s" % path)
           else:
+              os.chmod(path, 0o644)  # CocoaPods installs pod sources read-only
               io.open(path, "w", encoding="utf-8").write(patched)
               print("Patched %d FMT_USE_CONSTEVAL definition(s) -> 0 in %s" % (n, path))
           PYEOF
