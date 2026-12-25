@@ -1,7 +1,7 @@
 {
   "name": "Terz",
   "subtitle": "Onyz Studio apps for iOS",
-  "description": "Terz for iOS \u2014 free music streaming and downloads. Created by Onyz Studio.",
+  "description": "Terz for iOS — free music streaming and downloads. Created by Onyz Studio.",
   "iconURL": "https://raw.githubusercontent.com/MeerTech0/Terz-iOS/main/assets/images/icon.png",
   "website": "https://terz-music.vercel.app",
   "patreonURL": "",
@@ -24,12 +24,13 @@
       "versions": [
         {
           "downloadURL": "https://github.com/MeerTech0/Terz-iOS/releases/download/v1.0.0/Terz-iOS.ipa",
-          "size": 0,
+          "size": 11585052,
           "version": "1.0.0",
           "buildVersion": "1",
-          "date": "2026-12-15T00:00:00+05:00",
-          "localizedDescription": "First Terz for iOS release \u2014 created by Onyz Studio.",
-          "minOSVersion": "15.1"
+          "date": "2026-12-25T00:00:00+05:00",
+          "localizedDescription": "First Terz for iOS release — created by Onyz Studio. Unsigned IPA, install with SideStore / AltStore / Sideloadly.",
+          "minOSVersion": "15.1",
+          "sha256": "f498f6219cc67a60981913a22078b4517b228fb86ffa2863e3c6d7fce8259e48"
         }
       ],
       "appPermissions": {
@@ -41,5 +42,15 @@
       "patreon": {}
     }
   ],
-  "news": []
+  "news": [
+    {
+      "title": "Terz for iOS 1.0.0",
+      "identifier": "terz-ios-1.0.0",
+      "date": "2026-12-25T00:00:00+05:00",
+      "tintColor": "#A3E635",
+      "url": "https://terz-music.vercel.app",
+      "appID": "com.onyzstudio.terz",
+      "caption": "Terz is now on iOS. Created by Onyz Studio."
+    }
+  ]
 }
