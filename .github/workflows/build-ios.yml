@@ -73,6 +73,19 @@ jobs:
           EXPO_PUBLIC_YT_API_INSTANCES=https://inv.nadeko.net,https://invidious.nerdvpn.de,https://yewtu.be,https://vid.puffyan.us,https://invidious.f5.si
           EOF
 
+      - name: Select Xcode toolchain
+        run: |
+          echo "Available Xcode versions:"
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          XCODE16=$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$XCODE16" ]; then
+            echo "Selecting $XCODE16 (React Native 0.79 does not compile with the newest Clang)"
+            sudo xcode-select -s "$XCODE16"
+          else
+            echo "No Xcode 16.x on this image - falling back to the default toolchain"
+          fi
+          xcodebuild -version
+
       - name: Prebuild iOS
         run: npx expo prebuild --platform ios --clean
 
@@ -81,6 +94,26 @@ jobs:
           cd ios
           export RCT_NEW_ARCH_ENABLED=1
           pod install --repo-update
+
+      - name: Patch fmt consteval (Xcode 26+ / Apple Clang 21 workaround)
+        run: |
+          python3 - << 'PYEOF'
+          import io, os, re, sys
+          path = "ios/Pods/fmt/include/fmt/base.h"
+          if not os.path.exists(path):
+              print("fmt base.h not found - skipping"); sys.exit(0)
+          src = io.open(path, encoding="utf-8").read()
+          # fmt 11.x sets FMT_USE_CONSTEVAL 1 through an unguarded #if/#elif chain,
+          # so -DFMT_USE_CONSTEVAL=0 is overwritten. Force it to 0 in the header.
+          patched, n = re.subn(r"#\s*define\s+FMT_USE_CONSTEVAL\s+1\b",
+                               "#  define FMT_USE_CONSTEVAL 0", src)
+          if n == 0:
+              print("WARNING: no 'define FMT_USE_CONSTEVAL 1' found in %s" % path)
+          else:
+              io.open(path, "w", encoding="utf-8").write(patched)
+              print("Patched %d FMT_USE_CONSTEVAL definition(s) -> 0 in %s" % (n, path))
+          PYEOF
+          grep -n "FMT_USE_CONSTEVAL" ios/Pods/fmt/include/fmt/base.h | head -12 || true
 
       - name: Bundle JS (Hermes production)
         run: |
