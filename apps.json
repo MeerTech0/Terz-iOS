@@ -1,0 +1,45 @@
+{
+  "name": "Terz",
+  "subtitle": "Onyz Studio apps for iOS",
+  "description": "Terz for iOS \u2014 free music streaming and downloads. Created by Onyz Studio.",
+  "iconURL": "https://raw.githubusercontent.com/MeerTech0/Terz-iOS/main/assets/images/icon.png",
+  "website": "https://terz-music.vercel.app",
+  "patreonURL": "",
+  "tintColor": "#A3E635",
+  "featuredApps": [
+    "com.onyzstudio.terz"
+  ],
+  "apps": [
+    {
+      "name": "Terz",
+      "bundleIdentifier": "com.onyzstudio.terz",
+      "marketplaceID": "",
+      "developerName": "Onyz Studio",
+      "subtitle": "Stream & download high-quality music, free, no ads, no login.",
+      "localizedDescription": "Terz for iOS is a free music app that lets you stream and download high-quality tracks, with playlists, lyrics, Spotify playlist import and offline listening. Created by Onyz Studio.",
+      "iconURL": "https://raw.githubusercontent.com/MeerTech0/Terz-iOS/main/assets/images/icon.png",
+      "tintColor": "#A3E635",
+      "category": "entertainment",
+      "screenshots": [],
+      "versions": [
+        {
+          "downloadURL": "https://github.com/MeerTech0/Terz-iOS/releases/download/v1.0.0/Terz-iOS.ipa",
+          "size": 0,
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-12-15T00:00:00+05:00",
+          "localizedDescription": "First Terz for iOS release \u2014 created by Onyz Studio.",
+          "minOSVersion": "15.1"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSMicrophoneUsageDescription": "This app uses the microphone to record audio for voice features."
+        }
+      },
+      "patreon": {}
+    }
+  ],
+  "news": []
+}
